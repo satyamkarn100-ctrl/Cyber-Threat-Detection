@@ -6,6 +6,32 @@ import pandas as pd
 from urllib.parse import urlparse
 import os
 from fastapi.middleware.cors import CORSMiddleware
+from huggingface_hub import hf_hub_download
+
+REPO_ID = "Satyamkarn100/Cyber-Threat-Detection"
+
+email_model_path = hf_hub_download(
+    repo_id=REPO_ID,
+    filename="email_rf_model.pkl"
+)
+tfidf_vectorizer_path = hf_hub_download(
+    repo_id = REPO_ID,
+    filename="tfidf_vectorizer.pkl"
+)
+
+url_model_path = hf_hub_download(
+    repo_id = REPO_ID,
+    filename = 'url_model.pkl'
+)
+
+tld_freq_path = hf_hub_download(
+    repo_id = REPO_ID,
+    filename="tld_freq.pkl"
+)
+
+
+
+
 
 app = FastAPI()
 
@@ -21,11 +47,14 @@ app.add_middleware(
 
 # BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+
+
+
 # LOAD MODELS
-tfidf = joblib.load(r'D:\Computer science\python lib\project\CYBER-THREAT-DETECTION1\model\tfidf_vectorizer.pkl')
-email_model = joblib.load(r'D:\Computer science\python lib\project\CYBER-THREAT-DETECTION1\model\email_rf_model.pkl')
-url_model = joblib.load(r'D:\Computer science\python lib\project\CYBER-THREAT-DETECTION1\model\url_model.pkl')
-tld_encoded = joblib.load(r'D:\Computer science\python lib\project\CYBER-THREAT-DETECTION1\model\tld_freq.pkl')
+tfidf = joblib.load(tfidf_vectorizer_path)
+email_model = joblib.load(email_model_path)
+url_model = joblib.load(url_model_path)
+tld_encoded = joblib.load(tld_freq_path)
 
 # INPUT SCHEMAS
 class EmailInput(BaseModel):
